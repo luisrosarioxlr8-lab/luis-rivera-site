@@ -16,7 +16,8 @@
           revObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    // Keep threshold 0: a section taller than the screen can never reach a set ratio, so it would stay hidden.
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
     revealEls.forEach(function (el) { revObserver.observe(el); });
   }
 
@@ -38,6 +39,32 @@
       });
     }, { threshold: 0.5, rootMargin: "-30% 0px -55% 0px" });
     sections.forEach(function (s) { navObserver.observe(s); });
+  }
+
+  /* ---------- Copy skill chips ---------- */
+  var skillsSection = document.getElementById("skills");
+  if (skillsSection && navigator.clipboard) {
+    var copyChip = function (chip) {
+      navigator.clipboard.writeText(chip.textContent.trim()).then(function () {
+        chip.classList.add("copied");
+        clearTimeout(chip._copyTimer);
+        chip._copyTimer = setTimeout(function () { chip.classList.remove("copied"); }, 1200);
+      });
+    };
+    skillsSection.querySelectorAll(".chips li").forEach(function (li) {
+      li.tabIndex = 0;
+      li.setAttribute("role", "button");
+      li.setAttribute("aria-label", "Copy " + li.textContent.trim());
+    });
+    skillsSection.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chips li");
+      if (chip) copyChip(chip);
+    });
+    skillsSection.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var chip = e.target.closest(".chips li");
+      if (chip) { e.preventDefault(); copyChip(chip); }
+    });
   }
 
   /* ---------- Constellation background ---------- */

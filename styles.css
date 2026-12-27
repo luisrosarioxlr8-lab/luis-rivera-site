@@ -559,6 +559,23 @@ a { color: inherit; text-decoration: none; }
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
 }
 .skill-group .chips li:hover { border-color: var(--gold); color: var(--gold-bright); background: rgba(32, 178, 166, 0.08); }
+#skills .chips li { cursor: copy; position: relative; }
+#skills .chips li.copied { border-color: var(--gold); color: var(--gold-bright); background: rgba(32, 178, 166, 0.14); }
+#skills .chips li.copied::after {
+  content: "Copied";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #04110f;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .chips.small li { font-size: 0.76rem; padding: 0.3rem 0.65rem; color: var(--ink-2); }
 
 /* ---------- Timeline ---------- */
@@ -655,6 +672,57 @@ a { color: inherit; text-decoration: none; }
 }
 .file-badge.excel { background: rgba(33, 115, 70, 0.25); color: #5de597; border: 1px solid rgba(33, 115, 70, 0.4); }
 .file-badge.pbi { background: rgba(243, 189, 0, 0.15); color: #f3bd00; border: 1px solid rgba(243, 189, 0, 0.3); }
+.file-badge.live { background: rgba(70, 211, 154, 0.14); color: #46d39a; border: 1px solid rgba(70, 211, 154, 0.35); gap: 0.4rem; }
+.file-badge.build { background: rgba(32, 178, 166, 0.12); color: var(--gold-bright); border: 1px solid rgba(32, 178, 166, 0.32); }
+
+/* ---------- Shipped website tiles ---------- */
+.site-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+  margin-top: 2.5rem;
+}
+.site-tile {
+  display: block;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-soft);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0));
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+.site-tile:hover { transform: translateY(-5px); border-color: rgba(32, 178, 166, 0.45); box-shadow: var(--glow); }
+.site-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0b1020; }
+.site-shot img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.4s var(--ease);
+}
+.site-tile:hover .site-shot img { transform: scale(1.03); }
+.site-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.3rem 1.15rem;
+  border-top: 1px solid var(--line-soft);
+}
+.site-name { font-weight: 700; font-size: 1.02rem; }
+.site-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  word-break: break-all;
+}
+.site-url .ico { width: 13px; height: 13px; flex: none; }
 
 /* ---------- Education extras ---------- */
 .edu-grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -791,7 +859,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .navlinks { display: none; }
   .pillnav { width: calc(100% - 1.5rem); }
-  .skill-groups, .edu-grid, .edu-grid-3, .project-grid { grid-template-columns: 1fr; }
+  .skill-groups, .edu-grid, .edu-grid-3, .project-grid, .site-grid { grid-template-columns: 1fr; }
   .brand-name { display: none; }
   .footer-inner { justify-content: center; text-align: center; }
   .project-header { flex-direction: column; gap: 0.5rem; }
